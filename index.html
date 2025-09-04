@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity 1</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<style>
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  .arrow-left {
+    left: 10px;
+  }
+
+  .arrow-right {
+    right: 10px;
+  }
+
+  .scene {
+    img {
+
+      position: relative;
+    }
+    /* background-color: rgb(250, 228, 250); */
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* Additional styles for content and images */
+  .content {
+    position: relative;
+    max-width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .scene img {
+    max-width: 100%;
+    height: auto;
+  }
+  .navigation{
+    /* background-color: rgb(250, 228, 250); */
+  }
+</style>
+
+<body>
+  <!-- Audio elements for sounds  -->
+
+  <audio id="apple" src="./sounds/apple.mp3"></audio>
+  <audio id="ant" src="./sounds/ant.mp3"></audio>
+  <audio id="and" src="./sounds/and.mp3"></audio>
+  <audio id="a-sound" src="./sounds/a-sound.mp3"></audio>
+  <audio id="e-sound" src="./sounds/e-sound.mp3"></audio>
+  <audio id="egg" src="./sounds/egg.mp3"></audio>
+   <audio id="elf" src="./sounds/elf.mp3"></audio>
+  <audio id="echo" src="./sounds/echo.mp3"></audio>
+  <audio id="edge" src="./sounds/edge.mp3"></audio>
+  <audio id="ink" src="./sounds/ink.mp3"></audio>
+  <audio id="ill" src="./sounds/ill.mp3"></audio>
+  <audio id="its" src="./sounds/its.mp3"></audio>
+  <audio id="into" src="./sounds/into.mp3"></audio>
+  <audio id="i-sound" src="./sounds/i-sound.mp3"></audio>
+  <audio id="bin" src="./sounds/bin.mp3"></audio>
+  <audio id="bat" src="./sounds/bat.mp3"></audio>
+  <audio id="o-sound" src="./sounds/o-sound.mp3"></audio>
+  <audio id="oil" src="./sounds/oil.mp3"></audio>
+  <audio id="old" src="./sounds/old.mp3"></audio>
+  <audio id="oat" src="./sounds/oat.mp3"></audio>
+  <audio id="us" src="./sounds/us.mp3"></audio>
+  <audio id="up" src="./sounds/up.mp3"></audio>
+  <audio id="uncle" src="./sounds/uncle.mp3"></audio>
+   <audio id="under" src="./sounds/under.mp3"></audio>
+   <audio id="u-sound" src="./sounds/u-sound.mp3"></audio>
+  <audio id="b-sound" src="./sounds/b-sound.mp3"></audio>
+  <audio id="ball" src="./sounds/ball.mp3"></audio>
+  <audio id="bell" src="./sounds/bell.mp3"></audio>
+  <audio id="bus" src="./sounds/bus.mp3"></audio>
+  <audio id="c-sound" src="./sounds/c-sound.mp3"></audio>
+  <audio id="cat" src="./sounds/cat.mp3"></audio>
+  <audio id="cut" src="./sounds/cut.mp3"></audio>
+  <audio id="cold" src="./sounds/cold.mp3"></audio>
+  <audio id="camp" src="./sounds/camp.mp3"></audio>
+  <audio id="leg" src="./sounds/leg.mp3"></audio>
+  <audio id="d-sound" src="./sounds/d-sound.mp3"></audio>
+  <audio id="dad" src="./sounds/dad.mp3"></audio>
+  <audio id="desk" src="./sounds/desk.mp3"></audio>
+  <audio id="dull" src="./sounds/dull.mp3"></audio>
+  <audio id="dim" src="./sounds/dim.mp3"></audio>
+  <audio id="fan" src="./sounds/fan.mp3"></audio>
+  <audio id="foil" src="./sounds/foil.mp3"></audio>
+  <audio id="fill" src="./sounds/fill.mp3"></audio>
+  <audio id="fell" src="./sounds/fell.mp3"></audio>
+  <audio id="f-sound" src="./sounds/f-sound.mp3"></audio>
+  <audio id="g-sound" src="./sounds/g-sound.mp3"></audio>
+  <audio id="go" src="./sounds/go.mp3"></audio>
+  <audio id="gas" src="./sounds/gas.mp3"></audio>
+  <audio id="guy" src="./sounds/guy.mp3"></audio>
+  <audio id="get" src="./sounds/get.mp3"></audio>
+  <audio id="h-sound" src="./sounds/h-sound.mp3"></audio>
+  <audio id="hat" src="./sounds/hat.mp3"></audio>
+  <audio id="hello" src="./sounds/hello.mp3"></audio>
+  <audio id="help" src="./sounds/help.mp3"></audio>
+  <audio id="hen" src="./sounds/hen.mp3"></audio>
+  <audio id="j-sound" src="./sounds/j-sound.mp3"></audio>
+  <audio id="jelly" src="./sounds/jelly.mp3"></audio>
+  <audio id="jump" src="./sounds/jump.mp3"></audio>
+  <audio id="jam" src="./sounds/jam.mp3"></audio>
+  <audio id="jog" src="./sounds/jog.mp3"></audio>
+  <audio id="joy" src="./sounds/joy.mp3"></audio>
+  <audio id="hey" src="./sounds/hey.mp3"></audio>
+  <audio id="lad" src="./sounds/lad.mp3"></audio>
+  <audio id="good" src="./sounds/good.mp3"></audio>
+  <audio id="king" src="./sounds/king.mp3"></audio>
+  <audio id="kid" src="./sounds/kid.mp3"></audio>
+  <audio id="kit" src="./sounds/kit.mp3"></audio>
+  <audio id="k-sound" src="./sounds/k-sound.mp3"></audio>
+
+ 
+  
+
+
+  
+  
+  
+  <div class="header" style="box-shadow:3px 3px 10px rgb(0, 0, 0); z-index: 1;">
+    <img src="Logo.png" alt="Logo" class="logo" />
+    <img src="header.png" alt="Header Image" class="header-img" />
+  </div>
+
+
+  <div class="content">
+    <!-- SCENE 1 -->
+    <div class="scene" id="scene1">
+      <img src="1.png" alt="Scene 1 Image" />
+      <div class="text"></div>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div class="scene hidden" id="scene2">
+      <img src="2.png" alt="Scene 2 Image" />
+      <div class="text">
+
+      </div>
+    </div>
+
+    <!-- SCENE 3 -->
+    <div class="scene hidden" id="scene3">
+      <img src="3.png" alt="Scene 3 Image" />
+      <div class="text">
+        <li><button onclick="playSound('apple')">🔊 Apple</button></li>
+        <li><button onclick="playSound('ant')">🔊 Ant</button></li>
+        <li><button onclick="playSound('and')">🔊 And</button></li>
+        <li><button onclick="playSound('a-sound')">🔊 A</button></li>
+      </div>
+   
+    </div>
+
+    <!-- SCENE 4 -->
+    <div class="scene hidden" id="scene4">
+      <img src="4.png" alt="Scene 4 Image" />
+      <div class="text">
+        <li><button onclick="playSound('egg')">🔊 Egg</button></li>
+        <li><button onclick="playSound('elf')">🔊 Elf</button></li>
+        <li><button onclick="playSound('echo')">🔊 Echo</button></li>
+        <li><button onclick="playSound('edge')">🔊 Edge</button></li>
+        <li><button onclick="playSound('e-sound')">🔊 E</button></li>
+      </div>
+      
+    </div>
+
+    <!-- SCENE 5 -->
+    <div class="scene hidden" id="scene5">
+      <img src="5.png" alt="Scene 5 Image" />
+       <div class="text">
+        <li><button onclick="playSound('ink')">🔊 Ink</button></li>
+        <li><button onclick="playSound('ill')">🔊 Ill</button></li>
+        <li><button onclick="playSound('its')">🔊 Its</button></li>
+        <li><button onclick="playSound('into')">🔊 Into</button></li>
+        <li><button onclick="playSound('i-sound')">🔊 I</button></li>
+      </div>
+    </div>
+ 
+
+  <!-- SCENE 6 -->
+  <div class="scene hidden" id="scene6">
+    <img src="6.png" alt="Scene 6 Image" />
+     <div class="text">
+        <li><button onclick="playSound('bin')">🔊 Bin</button></li>
+        <li><button onclick="playSound('elf')">🔊 Elf</button></li>
+        <li><button onclick="playSound('bat')">🔊 Bat</button></li>
+        <li><button onclick="playSound('ink')">🔊 Ink</button></li>
+      </div>
+    </div>
+   
+  </div>
+
+  <!-- SCENE 7 -->
+  <div class="scene hidden" id="scene7">
+    <img src="7.png" alt="Scene 7 Image" />
+     <div class="text">
+        <li><button onclick="playSound('oil')">🔊 Oil</button></li>
+        <li><button onclick="playSound('old')">🔊 Old</button></li>
+        <li><button onclick="playSound('oat')">🔊 Oat</button></li>
+        <li><button onclick="playSound('o-sound')">🔊 O</button></li>
+      </div>
+  </div>
+
+  <!-- SCENE 8 -->
+  <div class="scene hidden" id="scene8">
+    <img src="8.png" alt="Scene 8 Image" />
+     <div class="text">
+        <li><button onclick="playSound('us')">🔊 Us</button></li>
+        <li><button onclick="playSound('up')">🔊 Up</button></li>
+        <li><button onclick="playSound('uncle')">🔊 Uncle</button></li>
+        <li><button onclick="playSound('under')">🔊 Under</button></li>
+        <li><button onclick="playSound('u-sound')">🔊 U</button></li>
+      </div>
+  </div>
+
+  <!-- SCENE 9 -->
+  <div class="scene hidden" id="scene9">
+    <img src="9.png" alt="Scene 9 Image" />
+     <div class="text">
+        <li><button onclick="playSound('ball')">🔊 Ball</button></li>
+        <li><button onclick="playSound('bat')">🔊 Bat</button></li>
+        <li><button onclick="playSound('bell')">🔊 Bell</button></li>
+        <li><button onclick="playSound('bus')">🔊 Bus</button></li>
+        <li><button onclick="playSound('b-sound')">🔊 B</button></li>
+      </div>
+  </div>
+
+  <!-- SCENE 10 -->
+  <div class="scene hidden" id="scene10">
+    <img src="10.png" alt="Scene 10 Image" />
+     <div class="text">
+        <li><button onclick="playSound('cat')">🔊 Cat</button></li>
+        <li><button onclick="playSound('cut')">🔊 Cut</button></li>
+        <li><button onclick="playSound('cold')">🔊 Cold</button></li>
+        <li><button onclick="playSound('camp')">🔊 Camp</button></li>
+        <li><button onclick="playSound('c-sound')">🔊 C</button></li>
+      </div>
+  </div>
+
+  <!-- SCENE 11 -->
+  <div class="scene hidden" id="scene11">
+    <img src="11.png" alt="Scene 11 Image" />
+     <div class="text">
+        <li><button onclick="playSound('cut')">🔊 Cut</button></li>
+        <li><button onclick="playSound('bell')">🔊 Bell</button></li>
+        <li><button onclick="playSound('leg')">🔊 Leg</button></li>
+        <li><button onclick="playSound('ill')">🔊 Ill</button></li>
+      </div>
+  </div>
+
+  <!-- SCENE 12 -->
+  <div class="scene hidden" id="scene12">
+    <img src="12.png" alt="Scene 12 Image" />
+    <div class="text">
+      <div class="text">
+      
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 13 -->
+  <div class="scene hidden" id="scene13">
+    <img src="13.png" alt="Scene 13 Image" />
+     <div class="text">
+        <li><button onclick="playSound('dad')">🔊 Dad</button></li>
+        <li><button onclick="playSound('desk')">🔊 Desk</button></li>
+        <li><button onclick="playSound('dull')">🔊 Dull</button></li>
+        <li><button onclick="playSound('dim')">🔊 Dim</button></li>
+        <li><button onclick="playSound('d-sound')">🔊 D</button></li>
+      </div>
+  </div>
+
+  <div class="scene hidden" id="scene14">
+    <img src="14.png" alt="Scene 14 Image" />
+     <div class="text">
+        <li><button onclick="playSound('fan')">🔊 Fan</button></li>
+        <li><button onclick="playSound('foil')">🔊 Foil</button></li>
+        <li><button onclick="playSound('fill')">🔊 Fill</button></li>
+        <li><button onclick="playSound('fell')">🔊 Fell</button></li>
+        <li><button onclick="playSound('f-sound')">🔊 F</button></li>
+      </div>
+  </div>
+
+  <div class="scene hidden" id="scene15">
+    <img src="15.png" alt="Scene 15 Image" />
+     <div class="text">
+        <li><button onclick="playSound('go')">🔊 Go</button></li>
+        <li><button onclick="playSound('gas')">🔊 Gas</button></li>
+        <li><button onclick="playSound('guy')">🔊 Guy</button></li>
+        <li><button onclick="playSound('get')">🔊 Get</button></li>
+        <li><button onclick="playSound('g-sound')">🔊 G</button></li>
+      </div>
+  </div>
+
+  <div class="scene hidden" id="scene16">
+    <img src="16.png" alt="Scene 16 Image" />
+     <div class="text">
+        <li><button onclick="playSound('hat')">🔊 Hat</button></li>
+        <li><button onclick="playSound('hello')">🔊 Hello</button></li>
+        <li><button onclick="playSound('help')">🔊 Help</button></li>
+        <li><button onclick="playSound('hen')">🔊 Hen</button></li>
+        <li><button onclick="playSound('h-sound')">🔊 H</button></li>
+      </div>
+  </div>
+
+  <div class="scene hidden" id="scene17">
+    <img src="17.png" alt="Scene 17 Image" />
+     <div class="text">
+        <li><button onclick="playSound('jelly')">🔊 jelly</button></li>
+        <li><button onclick="playSound('jump')">🔊 Jump</button></li>
+        <li><button onclick="playSound('jam')">🔊 Jam</button></li>
+        <li><button onclick="playSound('jog')">🔊 Jog</button></li>
+        <li><button onclick="playSound('j-sound')">🔊 J</button></li>
+      </div>
+  </div>
+
+  <div class="scene hidden" id="scene18">
+    <img src="18.png" alt="Scene 18 Image" />
+     <div class="text">
+        <li><button onclick="playSound('joy')">🔊 Joy</button></li>
+        <li><button onclick="playSound('hey')">🔊 Hey</button></li>
+        <li><button onclick="playSound('lad')">🔊 Lad</button></li>
+        <li><button onclick="playSound('good')">🔊 Good</button></li>
+      </div>
+  </div>
+
+  <div class="scene hidden" id="scene19">
+    <img src="19.png" alt="Scene 19 Image" />
+     <div class="text">
+        <li><button onclick="playSound('king')">🔊 King</button></li>
+        <li><button onclick="playSound('kid')">🔊 Kid</button></li>
+        <li><button onclick="playSound('kit')">🔊 Kit</button></li>
+        <li><button onclick="playSound('k-sound')">🔊 k</button></li>
+      </div>
+  </div>
+
+  <div class="scene hidden" id="scene20">
+    <img src="20.png" alt="Scene 20 Image" />
+     <div class="text">
+        
+      </div>
+  </div>
+  
+  <div class="scene hidden" id="scene21">
+    <img src="21.png" alt="Scene 21 Image" />
+     <div class="text">
+        
+      </div>
+  </div>
+
+ 
+
+ 
+
+ 
+
+
+
+
+<p></p>
+
+  <div class="arrow arrow-left" onclick="prevScene()">&#9664;</div>
+  <div class="arrow arrow-right" onclick="nextScene()">&#9654;</div>
+
+
+  <div class="navigation">
+    <button id="prevBtn" onclick="prevScene()">Back</button>
+    <button id="nextBtn" onclick="nextScene()">Next</button>
+  </div>
+  </div>
+
+  <script>
+       function speak(text) {
+
+const speech = new SpeechSynthesisUtterance(text);
+speech.pitch = 1;
+speech.rate = 1;
+speech.volume = 1;
+
+// Get available voices and select an American one if available
+const voices = window.speechSynthesis.getVoices();
+const americanVoice = voices.find(voice => voice.name.includes('US') || voice.name.includes('American'));
+if (americanVoice) {
+    speech.voice = americanVoice;
+}
+
+window.speechSynthesis.speak(speech);
+}
+
+
+    function playSound(soundId) {
+      var audio = document.getElementById(soundId);
+      if (audio) {
+        audio.play();
+      }
+    }
+   
+   
+    let currentScene = 1;
+ 
+    function showScene(sceneNumber) {
+      document.querySelectorAll(".scene").forEach((scene, index) => {
+        scene.classList.toggle("hidden", index !== sceneNumber - 1);
+      });
+    }
+
+    function nextScene() {
+      if (currentScene < 21) {
+        currentScene++;
+        showScene(currentScene);
+      }
+    }
+
+    function prevScene() {
+      if (currentScene > 1) {
+        currentScene--;
+        showScene(currentScene);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      showScene(currentScene);
+    });
+  </script>
+</body>
+
+</html>
